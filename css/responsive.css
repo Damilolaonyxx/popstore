@@ -1,35 +1,76 @@
-/* TABLETS */
-
-@media (max-width: 900px) {
-
+/* Shared tablet layout */
+@media (max-width: 1000px) {
     .nav-links {
         gap: 18px;
     }
 
-    .hero {
-        gap: 25px;
+    .market-product-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
     }
 
-    .hero-image {
-        height: 400px;
+    .market-hero-content {
+        padding: 38px 30px;
     }
 
-    .category-card {
-        height: 260px;
+    .market-hero-content h1 {
+        font-size: 46px;
     }
 
-    .product-card img {
-        height: 230px;
+    .about-newsletter {
+        grid-template-columns: 1fr 1.5fr;
+    }
+
+    .newsletter-brand {
+        display: none;
     }
 }
 
+@media (max-width: 800px) {
+    .hero {
+        grid-template-columns: 1fr 0.9fr;
+        gap: 30px;
+    }
 
-/* MOBILE */
+    .hero-image {
+        height: 440px;
+    }
 
+    .category-card,
+    .category-card img {
+        min-height: 270px;
+    }
+
+    .product-card img {
+        height: 250px;
+    }
+
+    .about-hero-grid,
+    .story-grid {
+        gap: 30px;
+    }
+
+    .about-hero-image {
+        height: 390px;
+    }
+
+    .values-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .contact-section {
+        gap: 30px;
+    }
+}
+
+/* Mobile navigation and page layouts */
 @media (max-width: 650px) {
+    .container {
+        width: min(100% - 36px, 540px);
+    }
 
     .navbar {
         min-height: 70px;
+        gap: 12px;
     }
 
     .logo {
@@ -51,47 +92,67 @@
     }
 
     .nav-links {
-        display: none;
         position: absolute;
         top: 70px;
+        right: 0;
         left: 0;
-        width: 100%;
-        padding: 25px;
-        background: var(--cream);
+        display: none;
         flex-direction: column;
-        gap: 22px;
-        border-bottom: 1px solid #e9e1d4;
+        align-items: stretch;
+        gap: 0;
+        padding: 12px 22px 20px;
+        border-bottom: 1px solid var(--biscuit);
+        background: var(--cream);
     }
 
     .nav-links.show {
         display: flex;
     }
 
+    .nav-links a {
+        display: block;
+        padding: 12px 0;
+    }
+
     .hero {
         grid-template-columns: 1fr;
-        padding-top: 40px;
+        gap: 34px;
+        padding-block: 48px 58px;
     }
 
     .hero-content h1 {
-        font-size: 60px;
+        font-size: clamp(56px, 15vw, 76px);
+    }
+
+    .hero-content p {
+        font-size: 15px;
     }
 
     .hero-image {
-        height: 350px;
+        height: min(118vw, 480px);
+        border-width: 7px;
+    }
+
+    .hero-buttons {
+        gap: 10px;
+    }
+
+    .hero-buttons .btn {
+        padding-inline: 18px;
     }
 
     .section-padding {
-        padding-top: 55px;
-        padding-bottom: 55px;
+        padding-block: 58px;
     }
 
     .section-heading {
-        align-items: start;
+        align-items: flex-start;
         flex-direction: column;
+        gap: 12px;
     }
 
     .section-heading h2 {
-        font-size: 30px;
+        font-size: 36px;
     }
 
     .category-grid,
@@ -99,91 +160,73 @@
         grid-template-columns: 1fr;
     }
 
-    .category-card {
-        height: 300px;
+    .category-card,
+    .category-card img {
+        min-height: 300px;
     }
 
     .product-card img {
-        height: 300px;
+        height: 310px;
     }
 
     .custom-order {
-        margin-top: 55px;
-        margin-bottom: 55px;
-        padding: 35px 25px;
-        min-height: 350px;
+        min-height: 320px;
+        margin-block: 58px;
+        padding: 30px 24px;
+        border-radius: 24px;
     }
 
     .custom-content h2 {
-        font-size: 34px;
+        font-size: 36px;
     }
 
     .custom-decoration {
-        right: 10px;
-        font-size: 170px;
+        right: 4%;
+        opacity: 0.6;
     }
 
     .footer-content {
-        flex-direction: column;
         align-items: flex-start;
+        flex-direction: column;
     }
 
     .footer-links {
-        gap: 15px;
+        gap: 14px 20px;
     }
-}
-
-/* MARKETPLACE TABLET */
-
-@media (max-width: 1000px) {
-
-    .market-product-grid {
-        grid-template-columns: repeat(3, 1fr);
-    }
-
-    .market-hero-content h1 {
-        font-size: 42px;
-    }
-
-}
-
-
-/* MARKETPLACE MOBILE */
-
-@media (max-width: 650px) {
 
     .market-hero {
         grid-template-columns: 1fr;
+        margin-top: 18px;
+        border-radius: 24px;
     }
 
     .market-hero-content {
-        padding: 35px 25px;
+        padding: 34px 25px;
     }
 
     .market-hero-content h1 {
-        font-size: 40px;
+        font-size: 43px;
     }
 
     .market-hero-image {
-        min-height: 230px;
+        min-height: 250px;
     }
 
     .marketplace-section {
-        padding-top: 50px;
-        padding-bottom: 50px;
+        padding-block: 58px;
     }
 
     .market-controls {
-        flex-direction: column;
         align-items: stretch;
+        flex-direction: column;
     }
 
     .category-filters {
-        gap: 8px;
+        gap: 7px;
     }
 
     .filter-btn {
-        padding: 9px 13px;
+        padding-inline: 12px;
         font-size: 11px;
     }
 
@@ -197,15 +240,15 @@
     }
 
     .market-card-image {
-        height: 180px;
+        height: 185px;
     }
 
     .market-card-info {
-        padding: 12px;
+        padding: 13px;
     }
 
     .market-card-info h3 {
-        font-size: 14px;
+        font-size: 15px;
     }
 
     .market-card-info p {
@@ -213,60 +256,27 @@
     }
 
     .custom-section {
-        padding: 35px 25px;
-        margin-bottom: 55px;
+        min-height: 320px;
+        margin-bottom: 58px;
+        padding: 32px 24px;
+        border-radius: 24px;
     }
 
     .custom-section-content h2 {
-        font-size: 32px;
+        font-size: 36px;
     }
 
     .custom-section-icon {
-        right: 5px;
-        font-size: 140px;
+        right: 2%;
+        font-size: 150px;
     }
 
     .order-modal {
-        padding: 25px 18px;
+        padding: 28px 20px;
     }
-
-}
-
-@media (max-width: 360px) {
-
-    .market-product-grid {
-        grid-template-columns: 1fr;
-    }
-
-}
-
-/* ABOUT PAGE RESPONSIVENESS */
-
-@media (max-width: 900px) {
-
-    .about-hero-grid,
-    .story-grid {
-        gap: 25px;
-    }
-
-    .values-grid {
-        grid-template-columns: 1fr;
-    }
-
-    .about-newsletter {
-        grid-template-columns: 1fr 1fr;
-    }
-
-    .newsletter-brand {
-        display: none;
-    }
-
-}
-
-@media (max-width: 650px) {
 
     .about-hero {
-        padding: 40px 0;
+        padding-block: 44px;
     }
 
     .about-hero-grid,
@@ -275,15 +285,15 @@
     }
 
     .about-hero-content h1 {
-        font-size: 43px;
+        font-size: 46px;
     }
 
     .about-hero-image {
-        height: 320px;
+        height: 340px;
     }
 
     .values-section {
-        padding-bottom: 50px;
+        padding-bottom: 56px;
     }
 
     .value-card {
@@ -291,24 +301,19 @@
     }
 
     .story-section {
-        padding: 55px 0;
+        padding-block: 58px;
     }
 
     .story-image {
-        height: 300px;
+        height: 310px;
     }
 
     .story-content h2 {
-        font-size: 34px;
+        font-size: 38px;
     }
 
     .why-section {
-        padding-top: 55px;
-        padding-bottom: 55px;
-    }
-
-    .why-heading h2 {
-        font-size: 30px;
+        padding-block: 58px;
     }
 
     .why-grid {
@@ -317,12 +322,13 @@
 
     .about-newsletter {
         grid-template-columns: 1fr;
-        padding: 25px;
-        gap: 20px;
+        gap: 18px;
+        padding: 24px;
+        border-radius: 24px;
     }
 
     .newsletter-content h2 {
-        font-size: 23px;
+        font-size: 25px;
     }
 
     .newsletter-form {
@@ -330,7 +336,44 @@
     }
 
     .newsletter-form button {
-        padding: 12px;
+        padding-inline: 12px;
     }
 
+    .contact-hero {
+        padding-block: 60px;
+    }
+
+    .contact-hero h1 {
+        font-size: 44px;
+    }
+
+    .contact-section {
+        grid-template-columns: 1fr;
+        gap: 38px;
+        padding-block: 58px;
+    }
+
+    .contact-form-wrapper {
+        padding: 23px;
+        border-radius: 22px;
+    }
+
+    .contact-actions {
+        flex-direction: column;
+    }
+
+    .contact-actions button {
+        width: 100%;
+    }
+}
+
+@media (max-width: 380px) {
+    .market-product-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .hero-buttons {
+        align-items: stretch;
+        flex-direction: column;
+    }
 }
