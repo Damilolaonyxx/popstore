@@ -1,0 +1,327 @@
+/* TABLETS */
+
+@media (max-width: 900px) {
+
+    .nav-links {
+        gap: 18px;
+    }
+
+    .hero {
+        gap: 25px;
+    }
+
+    .hero-image {
+        height: 400px;
+    }
+
+    .category-card {
+        height: 260px;
+    }
+
+    .product-card img {
+        height: 230px;
+    }
+}
+
+
+/* MOBILE */
+
+@media (max-width: 650px) {
+
+    .navbar {
+        min-height: 70px;
+    }
+
+    .menu-toggle {
+        display: block;
+        order: 3;
+    }
+
+    .nav-button {
+        display: none;
+    }
+
+    .nav-links {
+        display: none;
+        position: absolute;
+        top: 70px;
+        left: 0;
+        width: 100%;
+        padding: 25px;
+        background: var(--cream);
+        flex-direction: column;
+        gap: 22px;
+        border-bottom: 1px solid #e9e1d4;
+    }
+
+    .nav-links.show {
+        display: flex;
+    }
+
+    .hero {
+        grid-template-columns: 1fr;
+        padding-top: 40px;
+    }
+
+    .hero-content h1 {
+        font-size: 60px;
+    }
+
+    .hero-image {
+        height: 350px;
+    }
+
+    .section-padding {
+        padding-top: 55px;
+        padding-bottom: 55px;
+    }
+
+    .section-heading {
+        align-items: start;
+        flex-direction: column;
+    }
+
+    .section-heading h2 {
+        font-size: 30px;
+    }
+
+    .category-grid,
+    .featured-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .category-card {
+        height: 300px;
+    }
+
+    .product-card img {
+        height: 300px;
+    }
+
+    .custom-order {
+        margin-top: 55px;
+        margin-bottom: 55px;
+        padding: 35px 25px;
+        min-height: 350px;
+    }
+
+    .custom-content h2 {
+        font-size: 34px;
+    }
+
+    .custom-decoration {
+        right: 10px;
+        font-size: 170px;
+    }
+
+    .footer-content {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .footer-links {
+        gap: 15px;
+    }
+}
+
+/* MARKETPLACE TABLET */
+
+@media (max-width: 1000px) {
+
+    .market-product-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .market-hero-content h1 {
+        font-size: 42px;
+    }
+
+}
+
+
+/* MARKETPLACE MOBILE */
+
+@media (max-width: 650px) {
+
+    .market-hero {
+        grid-template-columns: 1fr;
+    }
+
+    .market-hero-content {
+        padding: 35px 25px;
+    }
+
+    .market-hero-content h1 {
+        font-size: 40px;
+    }
+
+    .market-hero-image {
+        min-height: 230px;
+    }
+
+    .marketplace-section {
+        padding-top: 50px;
+        padding-bottom: 50px;
+    }
+
+    .market-controls {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .category-filters {
+        gap: 8px;
+    }
+
+    .filter-btn {
+        padding: 9px 13px;
+        font-size: 11px;
+    }
+
+    .product-search {
+        width: 100%;
+    }
+
+    .market-product-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .market-card-image {
+        height: 180px;
+    }
+
+    .market-card-info {
+        padding: 12px;
+    }
+
+    .market-card-info h3 {
+        font-size: 14px;
+    }
+
+    .market-card-info p {
+        font-size: 11px;
+    }
+
+    .custom-section {
+        padding: 35px 25px;
+        margin-bottom: 55px;
+    }
+
+    .custom-section-content h2 {
+        font-size: 32px;
+    }
+
+    .custom-section-icon {
+        right: 5px;
+        font-size: 140px;
+    }
+
+    .order-modal {
+        padding: 25px 18px;
+    }
+
+}
+
+@media (max-width: 360px) {
+
+    .market-product-grid {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+/* ABOUT PAGE RESPONSIVENESS */
+
+@media (max-width: 900px) {
+
+    .about-hero-grid,
+    .story-grid {
+        gap: 25px;
+    }
+
+    .values-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .about-newsletter {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .newsletter-brand {
+        display: none;
+    }
+
+}
+
+@media (max-width: 650px) {
+
+    .about-hero {
+        padding: 40px 0;
+    }
+
+    .about-hero-grid,
+    .story-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .about-hero-content h1 {
+        font-size: 43px;
+    }
+
+    .about-hero-image {
+        height: 320px;
+    }
+
+    .values-section {
+        padding-bottom: 50px;
+    }
+
+    .value-card {
+        padding: 20px;
+    }
+
+    .story-section {
+        padding: 55px 0;
+    }
+
+    .story-image {
+        height: 300px;
+    }
+
+    .story-content h2 {
+        font-size: 34px;
+    }
+
+    .why-section {
+        padding-top: 55px;
+        padding-bottom: 55px;
+    }
+
+    .why-heading h2 {
+        font-size: 30px;
+    }
+
+    .why-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .about-newsletter {
+        grid-template-columns: 1fr;
+        padding: 25px;
+        gap: 20px;
+    }
+
+    .newsletter-content h2 {
+        font-size: 23px;
+    }
+
+    .newsletter-form {
+        width: 100%;
+    }
+
+    .newsletter-form button {
+        padding: 12px;
+    }
+
+}

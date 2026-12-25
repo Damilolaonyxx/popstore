@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Marketplace | PopStore</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/marketplace.css">
+    <link rel="stylesheet" href="css/responsive.css">
+
+    <script src="js/main.js" defer></script>
+    <script src="js/products.js" defer></script>
+    <script src="js/orders.js" defer></script>
+</head>
+
+<body>
+
+    <header class="header">
+        <nav class="navbar container">
+
+            <a href="index.html" class="logo">
+                <span class="logo-icon">P</span>
+                PopStore
+            </a>
+
+            <button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false">
+                ☰
+            </button>
+
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="marketplace.html" class="active">Marketplace</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+
+            <a href="#products" class="nav-button">Shop Now ↗</a>
+
+        </nav>
+    </header>
+
+
+    <main>
+
+        <!-- MARKETPLACE HERO -->
+
+        <section class="market-hero container">
+
+            <div class="market-hero-content">
+                <span class="eyebrow">THE POPSTORE COLLECTION</span>
+
+                <h1>Shop the <span>Best.</span></h1>
+
+                <p>
+                    Discover quality shirts, stylish bags and
+                    shoes made for your everyday lifestyle.
+                </p>
+
+                <a href="#products" class="btn btn-primary">
+                    Explore Products →
+                </a>
+            </div>
+
+            <div class="market-hero-image">
+                <img src="assets/images/marketplace-banner.jpg" alt="PopStore fashion collection">
+            </div>
+
+        </section>
+
+
+        <!-- PRODUCT MARKETPLACE -->
+
+        <section class="marketplace-section container" id="products">
+
+            <div class="section-heading">
+                <div>
+                    <span class="eyebrow">FIND YOUR STYLE</span>
+                    <h2>Our Products</h2>
+                    <p>Browse our collection and place your order.</p>
+                </div>
+            </div>
+
+
+            <div class="market-controls">
+
+                <div class="category-filters">
+                    <button class="filter-btn active" data-category="all">
+                        All Products
+                    </button>
+
+                    <button class="filter-btn" data-category="shirts">
+                        Shirts
+                    </button>
+
+                    <button class="filter-btn" data-category="bags">
+                        Bags
+                    </button>
+
+                    <button class="filter-btn" data-category="shoes">
+                        Shoes
+                    </button>
+
+                    <button class="filter-btn" data-category="sets">
+                        Matching Sets
+                    </button>
+                </div>
+
+                <input type="search" id="productSearch" class="product-search" placeholder="Search products..."
+                    aria-label="Search products">
+
+            </div>
+
+
+            <div class="product-count" id="productCount"></div>
+
+            <div class="market-product-grid" id="productGrid">
+                <!-- Products are loaded using JavaScript -->
+            </div>
+
+            <p class="empty-products" id="emptyProducts" hidden>
+                No products found. Try another search.
+            </p>
+
+        </section>
+
+
+        <!-- CUSTOM ORDER SECTION -->
+
+        <section class="custom-section container" id="custom-order">
+
+            <div class="custom-section-content">
+
+                <span class="eyebrow">PERSONALISE YOUR SHOPPING</span>
+
+                <h2>Can't find what you want?</h2>
+
+                <p>
+                    Seen something somewhere else?
+                    Upload a picture, describe what you need
+                    and let PopStore help you find it.
+                </p>
+
+                <button class="btn btn-light" id="customOrderBtn">
+                    Make a Custom Enquiry →
+                </button>
+
+            </div>
+
+            <div class="custom-section-icon">
+                P.
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- ORDER MODAL -->
+
+    <div class="modal-overlay" id="orderModal" hidden>
+
+        <div class="order-modal">
+
+            <button class="modal-close" id="closeModal" aria-label="Close order form">
+                &times;
+            </button>
+
+            <span class="eyebrow">POPSTORE ORDER FORM</span>
+
+            <h2 id="modalTitle">Place Your Order</h2>
+
+            <p class="modal-description">
+                Enter your details and we'll get back to you.
+            </p>
+
+            <form id="orderForm">
+
+                <input type="hidden" id="orderType" value="product">
+
+                <div class="form-group">
+                    <label for="selectedProduct">Product / Enquiry</label>
+                    <input type="text" id="selectedProduct" name="product" readonly required>
+                </div>
+
+                <div class="form-group">
+                    <label for="customerName">Full Name *</label>
+                    <input type="text" id="customerName" name="name" placeholder="Your full name" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="customerPhone">Phone Number *</label>
+                    <input type="tel" id="customerPhone" name="phone" placeholder="+234..." required>
+                </div>
+
+                <div class="form-group">
+                    <label for="customerEmail">Email Address *</label>
+                    <input type="email" id="customerEmail" name="email" placeholder="you@example.com" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="customerAddress">Delivery Address *</label>
+                    <textarea id="customerAddress" name="address" rows="3"
+                        placeholder="Enter your full delivery address" required></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="productQuantity">Quantity</label>
+                    <input type="number" id="productQuantity" name="quantity" value="1" min="1" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="orderNotes">Additional Information</label>
+                    <textarea id="orderNotes" name="notes" rows="3"
+                        placeholder="Size, colour, preferences or other details..."></textarea>
+                </div>
+
+                <div class="form-group" id="uploadGroup" hidden>
+                    <label for="referenceImage">Upload Reference Image</label>
+                    <input type="file" id="referenceImage" accept="image/*">
+                    <small id="fileName">Choose an image of what you want.</small>
+                </div>
+
+                <button type="submit" class="btn btn-primary submit-order">
+                    Prepare My Order →
+                </button>
+
+            </form>
+
+            <div class="order-result" id="orderResult" hidden>
+
+                <h3>Your order details are ready!</h3>
+
+                <p>
+                    Choose how you want to send your enquiry to PopStore.
+                </p>
+
+                <a href="#" id="whatsappOrder" class="btn btn-primary" target="_blank" rel="noopener">
+                    Send via WhatsApp
+                </a>
+
+                <a href="#" id="emailOrder" class="btn btn-outline">
+                    Send via Email
+                </a>
+
+                <p class="result-note">
+                    Your enquiry is not submitted until you send it.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- FOOTER -->
+
+    <footer class="footer">
+        <div class="container footer-content">
+
+            <div>
+                <a href="index.html" class="logo footer-logo">
+                    <span class="logo-icon">P</span>
+                    PopStore
+                </a>
+                <p>Wear It. Own It. Live It.</p>
+            </div>
+
+            <div class="footer-links">
+                <a href="index.html">Home</a>
+                <a href="marketplace.html">Marketplace</a>
+                <a href="about.html">About</a>
+                <a href="contact.html">Contact</a>
+            </div>
+
+            <div class="footer-copy">
+                © <span id="year"></span> PopStore. All rights reserved.
+            </div>
+
+        </div>
+    </footer>
+
+</body>
+
+</html>

@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us | PopStore</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="css/contact.css">
+</head>
+
+<body>
+
+    <header class="header">
+        <div class="container navbar">
+            <a href="index.html" class="logo">PopStore</a>
+
+            <nav class="nav-links" id="navLinks">
+                <a href="index.html">Home</a>
+                <a href="marketplace.html">Marketplace</a>
+                <a href="about.html">About</a>
+                <a href="contact.html" class="active">Contact</a>
+            </nav>
+
+            <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">
+                ☰
+            </button>
+        </div>
+    </header>
+
+    <main>
+        <section class="contact-hero">
+            <div class="container">
+                <p class="eyebrow">WE'RE HERE TO HELP</p>
+                <h1>Let's talk about <span>your style.</span></h1>
+                <p>
+                    Have a question, need help with an order, or want something custom?
+                    Send us a message.
+                </p>
+            </div>
+        </section>
+
+        <section class="contact-section container">
+            <div class="contact-info">
+                <p class="eyebrow">GET IN TOUCH</p>
+                <h2>We'd love to hear from you.</h2>
+                <p>
+                    Reach out to us through WhatsApp or email.
+                    We'll be happy to help with your questions and enquiries.
+                </p>
+
+                <div class="contact-method">
+                    <span class="contact-icon">✉</span>
+                    <div>
+                        <h3>Email</h3>
+                        <p>YOUR_ADMIN_EMAIL@example.com</p>
+                    </div>
+                </div>
+
+                <div class="contact-method">
+                    <span class="contact-icon">☏</span>
+                    <div>
+                        <h3>WhatsApp</h3>
+                        <p>Chat with the PopStore team</p>
+                    </div>
+                </div>
+
+                <div class="contact-note">
+                    <h3>Custom orders welcome</h3>
+                    <p>
+                        Seen something you like or have a design idea?
+                        Tell us what you have in mind.
+                    </p>
+                    <a href="marketplace.html">Explore the marketplace →</a>
+                </div>
+            </div>
+
+            <div class="contact-form-wrapper">
+                <h2>Send us a message</h2>
+                <p>Fill in the details below and choose how to contact us.</p>
+
+                <form id="contactForm">
+                    <div class="form-group">
+                        <label for="name">Your name</label>
+                        <input type="text" id="name" required placeholder="Enter your name">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email address</label>
+                        <input type="email" id="email" required placeholder="you@example.com">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="phone">Phone number</label>
+                        <input type="tel" id="phone" placeholder="Your phone number">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="subject">What is your enquiry about?</label>
+                        <select id="subject" required>
+                            <option value="">Select an option</option>
+                            <option value="Product enquiry">Product enquiry</option>
+                            <option value="Existing order">Existing order</option>
+                            <option value="Custom order">Custom order</option>
+                            <option value="Delivery question">Delivery question</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="message">Your message</label>
+                        <textarea id="message" rows="5" required placeholder="How can we help you?"></textarea>
+                    </div>
+
+                    <div class="contact-actions">
+                        <button type="button" id="whatsappBtn" class="btn btn-primary">
+                            Send via WhatsApp
+                        </button>
+
+                        <button type="button" id="emailBtn" class="btn btn-secondary">
+                            Send via Email
+                        </button>
+                    </div>
+
+                    <p class="form-notice" id="formNotice">
+                        Choose a contact method to open your message.
+                    </p>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container footer-content">
+            <div>
+                <a href="index.html" class="logo">PopStore</a>
+                <p>Wear It. Own It. Live It.</p>
+            </div>
+
+            <div class="footer-links">
+                <a href="index.html">Home</a>
+                <a href="marketplace.html">Marketplace</a>
+                <a href="about.html">About</a>
+                <a href="contact.html">Contact</a>
+            </div>
+
+            <p class="footer-copy">© 2026 PopStore. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script src="js/contact.js"></script>
+</body>
+
+</html>
