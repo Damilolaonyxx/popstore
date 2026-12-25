@@ -79,18 +79,16 @@ img {
 .logo {
     display: flex;
     align-items: center;
+    flex: 0 0 auto;
     height: 82px;
-    overflow: visible;
 }
 
 .logo img {
-    width: 340px;
-    height: 80px;
-    object-fit: contain;
-    object-position: left center;
     display: block;
-    transform: scale(3.35);
-    transform-origin: left center;
+    width: 160px;
+    height: 64px;
+    object-fit: cover;
+    object-position: center;
 }
 
 .nav-links {

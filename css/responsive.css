@@ -32,6 +32,15 @@
         min-height: 70px;
     }
 
+    .logo {
+        height: 70px;
+    }
+
+    .logo img {
+        width: 132px;
+        height: 56px;
+    }
+
     .menu-toggle {
         display: block;
         order: 3;
