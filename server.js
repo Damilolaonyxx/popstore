@@ -254,6 +254,9 @@ app.use((error, req, res, _next) => {
   if (error?.type === "entity.parse.failed") {
     return res.status(400).json({ error: "Invalid JSON body" });
   }
+  if (error?.type === "entity.too.large") {
+    return res.status(413).json({ error: "Image is too large. Upload one under 4 MB." });
+  }
   if (req.path.startsWith("/api/")) {
     return res.status(500).json({ error: "Server error" });
   }
