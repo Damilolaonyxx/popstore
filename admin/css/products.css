@@ -12,10 +12,10 @@
 .product-category, .product-sku, .product-value { color: var(--muted); font-size: 10px; }
 .stock-pill { display: inline-flex; align-items: center; gap: 5px; padding: 5px 7px; border-radius: 999px; background: var(--soft); color: var(--forest); font-size: 9px; font-weight: 700; white-space: nowrap; }
 .stock-pill::before { width: 5px; height: 5px; border-radius: 50%; background: currentColor; content: ""; }
-.stock-pill.is-low, .stock-pill.is-out { background: rgba(201, 121, 78, 0.12); color: var(--orange); }
+.stock-pill.is-low, .stock-pill.is-out { background: rgba(168, 90, 42, 0.14); color: var(--clay); }
 .stock-pill.is-unknown { background: var(--cream); color: var(--muted); }
 .row-actions { display: flex; justify-content: flex-end; gap: 5px; white-space: nowrap; }
-.row-action { min-height: 30px; padding: 5px 8px; border: 1px solid var(--line); border-radius: 6px; background: var(--paper); cursor: pointer; color: var(--forest); font-size: 9px; font-weight: 700; }
+.row-action { min-height: 30px; padding: 5px 11px; border: 1px solid var(--line); border-radius: 999px; background: var(--paper); cursor: pointer; color: var(--chocolate); font-size: 9px; font-weight: 700; }
 .row-action:hover { border-color: var(--forest); }
 .row-action-danger { color: var(--orange); }
 .catalog-empty { padding: 35px 20px; text-align: center; }

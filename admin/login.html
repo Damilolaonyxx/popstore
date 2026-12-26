@@ -1,3 +1,65 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow"><title>Admin login · PopStore</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="css/admin.css"><link rel="stylesheet" href="css/login.css"><script src="js/auth.js" defer></script></head>
-<body class="admin-body login-body"><main class="login-layout"><a class="brand login-brand" href="../index.html"><span class="brand-mark">P</span><span>PopStore <small>ADMIN</small></span></a><section class="login-card"><p class="eyebrow">PRIVATE STORE ACCESS</p><h1>Welcome back.</h1><p class="login-description">Sign in to manage the PopStore catalog and operations.</p><div class="preview-notice login-notice" role="status"><strong>Preview only</strong><span>Authentication is not implemented yet. This page does not sign you in or protect admin pages.</span></div><form id="login-form"><label class="field">Email address<input name="email" type="email" autocomplete="username" required placeholder="you@example.com"></label><label class="field">Password<input name="password" type="password" autocomplete="current-password" required placeholder="Enter your password"></label><button class="button button-primary login-submit" type="submit">Continue</button><p id="login-feedback" class="form-feedback" aria-live="polite"></p></form></section><a class="login-back" href="index.html">← Return to admin preview</a><p class="login-footnote">Do not enter a real password. Authentication will be added in the security stage.</p></main></body></html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Admin sign in · PopStore</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/admin.css">
+  <link rel="stylesheet" href="css/login.css">
+  <script src="js/auth.js" defer></script>
+</head>
+<body class="admin-body login-body">
+  <main class="login-layout">
+    <section class="login-showcase" aria-hidden="true">
+      <span class="brand login-brand"><span class="brand-mark">P</span><span>PopStore <small>ADMIN</small></span></span>
+      <div class="showcase-copy">
+        <p class="eyebrow">STORE CONTROL ROOM</p>
+        <p class="showcase-title">Wear It.<br>Own It.<br>Live It.</p>
+        <p class="showcase-note">Catalog, orders and store insights in one place.</p>
+      </div>
+      <a class="store-link login-store-link" href="../index.html"><span aria-hidden="true">←</span> Back to storefront</a>
+    </section>
+
+    <section class="login-panel">
+      <div class="login-card">
+        <a class="brand login-mobile-brand" href="../index.html"><span class="brand-mark">P</span><span>PopStore <small>ADMIN</small></span></a>
+        <p class="eyebrow">PRIVATE STORE ACCESS</p>
+        <h1>Welcome back.</h1>
+        <p class="login-description" id="login-description">Sign in to manage the PopStore catalog and operations.</p>
+
+        <form id="login-form">
+          <label class="field">Email address
+            <input name="email" type="email" autocomplete="username" required placeholder="you@example.com">
+          </label>
+          <label class="field">Password
+            <input name="password" type="password" autocomplete="current-password" required placeholder="Enter your password">
+          </label>
+          <button class="button button-primary login-submit" type="submit">Sign in</button>
+          <p id="login-feedback" class="form-feedback" role="status" aria-live="polite"></p>
+        </form>
+
+        <form id="setup-form" hidden>
+          <p class="login-setup-note">No admin account exists yet. Create the first one to unlock the dashboard — it becomes the account you sign in with from now on.</p>
+          <label class="field">Email address
+            <input name="email" type="email" autocomplete="username" required placeholder="you@example.com">
+          </label>
+          <label class="field">Password
+            <input name="password" type="password" autocomplete="new-password" required minlength="10" placeholder="At least 10 characters">
+          </label>
+          <label class="field">Confirm password
+            <input name="confirm" type="password" autocomplete="new-password" required minlength="10" placeholder="Repeat your password">
+          </label>
+          <button class="button button-primary login-submit" type="submit">Create admin account</button>
+          <p id="setup-feedback" class="form-feedback" role="status" aria-live="polite"></p>
+        </form>
+
+        <p class="login-footnote" id="login-footnote">Sessions are stored on the server and expire after 7 days.</p>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
-  <meta name="description" content="PopStore administration dashboard preview">
+  <meta name="description" content="PopStore administration dashboard">
   <title>Dashboard · PopStore Admin</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/admin.css">
   <link rel="stylesheet" href="css/dashboard.css">
   <script src="js/catalog-data.js" defer></script>
@@ -26,13 +26,13 @@
         <p class="nav-group-label">GROWTH</p><a class="nav-item" href="analytics.html"><span class="nav-icon">AN</span>Analytics</a>
         <p class="nav-group-label">SYSTEM</p><a class="nav-item" href="settings.html"><span class="nav-icon">SE</span>Settings</a>
       </nav>
-      <div class="sidebar-bottom"><a class="store-link" href="../index.html"><span aria-hidden="true">↗</span> View storefront</a><div class="sidebar-account"><span class="avatar">PS</span><span><strong>Admin preview</strong><small>Access not secured yet</small></span></div></div>
+      <div class="sidebar-bottom"><a class="store-link" href="../index.html"><span aria-hidden="true">↗</span> View storefront</a><div class="sidebar-account"><span class="avatar" data-admin-initials>PS</span><span><strong data-admin-email>Admin</strong><small>Signed in</small></span></div></div>
     </aside>
     <div class="main-column">
-      <header class="topbar"><button class="sidebar-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="admin-sidebar" data-sidebar-toggle><span></span><span></span><span></span></button><div class="breadcrumbs"><span>PopStore</span><span aria-hidden="true">/</span><strong>Dashboard</strong></div><div class="topbar-actions"><span class="topbar-status"><i></i> Preview workspace</span><a class="topbar-avatar" href="login.html" aria-label="Admin login preview">PS</a></div></header>
+      <header class="topbar"><button class="sidebar-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="admin-sidebar" data-sidebar-toggle><span></span><span></span><span></span></button><div class="breadcrumbs"><span>PopStore</span><span aria-hidden="true">/</span><strong>Dashboard</strong></div><div class="topbar-actions"><span class="topbar-status"><i></i> Signed in as <span data-admin-email>admin</span></span><button class="button button-quiet button-compact" type="button" data-signout>Sign out</button><span class="topbar-avatar" data-admin-initials aria-hidden="true">PS</span></div></header>
       <main class="page-content">
-        <div class="preview-notice" role="status"><strong>Interface preview</strong><span>Not protected and not connected to live data. Do not enter real or sensitive information.</span></div>
-        <section class="page-heading"><div><p class="eyebrow">OVERVIEW</p><h1>Dashboard</h1><p class="page-subtitle">A clear view of your store, with live connections to come.</p></div><a class="button button-primary" href="products.html"><span aria-hidden="true">＋</span> Manage products</a></section>
+        <div class="preview-notice" role="status"><strong>Signed in</strong><span>Admin sign-in is live. Catalog, order, customer and sales panels still show placeholder data until those APIs are connected.</span></div>
+        <section class="page-heading"><div><p class="eyebrow">OVERVIEW</p><h1>Dashboard</h1><p class="page-subtitle">A clear view of your store, with live connections to come.</p></div><a class="button button-primary" href="products.html"><span aria-hidden="true">+</span> Manage products</a></section>
         <section class="metric-grid" aria-label="Store summary">
           <article class="metric-card"><div class="metric-label"><span>Total products</span><span class="metric-icon">PR</span></div><strong id="metric-products">—</strong><small>Current catalog entries</small></article>
           <article class="metric-card"><div class="metric-label"><span>Total orders</span><span class="metric-icon">OR</span></div><strong>—</strong><small>Requires order records</small></article>
@@ -50,7 +50,7 @@
           <article class="panel"><div class="panel-heading"><div><p class="eyebrow">INVENTORY</p><h2>Stock watch</h2></div><a class="text-link" href="products.html">Products <span aria-hidden="true">↗</span></a></div><div class="empty-state compact-empty"><span class="empty-mark">—</span><h3>Inventory not configured</h3><p>Current catalog entries don’t include quantities or stock thresholds.</p></div></article>
           <article class="panel"><div class="panel-heading"><div><p class="eyebrow">CATALOG</p><h2>Best sellers</h2></div><a class="text-link" href="products.html">View catalog <span aria-hidden="true">↗</span></a></div><div class="empty-state compact-empty"><span class="empty-mark">—</span><h3>Sales ranking unavailable</h3><p>There are no stored order records to determine best sellers.</p></div></article>
         </section>
-        <footer class="page-footer"><span>PopStore Admin · Stage 2 interface preview</span><span>Live metrics require the backend integration stage.</span></footer>
+        <footer class="page-footer"><span>PopStore Admin</span><span>Store data APIs connect in the next stage.</span></footer>
       </main>
     </div>
   </div>

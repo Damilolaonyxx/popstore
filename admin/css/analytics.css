@@ -10,7 +10,7 @@
 .trend-guides { position: absolute; inset: 0 0 25px; display: flex; flex-direction: column; justify-content: space-between; }
 .trend-guides i { border-top: 1px dashed var(--line); }
 .trend-columns { position: relative; display: flex; flex: 1; align-items: flex-end; justify-content: space-around; gap: 7px; padding: 4px 6px 0; }
-.trend-columns span { width: min(28px, 12%); height: var(--value); border-radius: 5px 5px 0 0; background: var(--forest); opacity: 0.82; }
+.trend-columns span { width: min(28px, 12%); height: var(--value); border-radius: 999px 999px 3px 3px; background: var(--forest); opacity: 0.85; }
 .trend-columns span:nth-child(even) { background: var(--orange); opacity: 0.72; }
 .trend-labels { display: flex; justify-content: space-between; padding-top: 8px; color: var(--muted); font-size: 8px; }
 .category-bars { display: flex; flex-direction: column; gap: 17px; padding: 9px 0 2px; }
@@ -22,7 +22,7 @@
 .category-bars > div:nth-child(even) .bar-track i { background: var(--orange); }
 .chart-caption { margin: 18px 0 0; color: var(--muted); font-size: 9px; }
 .performance-panel .compact-empty { min-height: 150px; }
-.custom-range { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px; margin: -5px 0 15px; padding: 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--paper); }
+.custom-range { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px; margin: -5px 0 15px; padding: 16px; border: 1px solid var(--line); border-radius: 18px; background: var(--paper); }
 .custom-range .field { width: 170px; }
 .custom-range .form-feedback { flex: 1 1 100%; }
 @media (max-width: 860px) {

@@ -23,3 +23,49 @@ document.querySelectorAll(".sidebar-nav a").forEach((link) => {
 document.addEventListener("keydown", (event) => {
   if (event.key === "Escape") setSidebarOpen(false);
 });
+
+function initialsFor(email) {
+  return email.slice(0, 2).toUpperCase();
+}
+
+async function hydrateAdminIdentity() {
+  try {
+    const response = await fetch("/api/admin/session", {
+      credentials: "same-origin",
+      cache: "no-store",
+    });
+    if (!response.ok) throw new Error("Session check failed");
+    const state = await response.json();
+    if (!state.authenticated) {
+      window.location.replace("/admin/login.html");
+      return;
+    }
+    document.querySelectorAll("[data-admin-email]").forEach((node) => {
+      node.textContent = state.email;
+    });
+    document.querySelectorAll("[data-admin-initials]").forEach((node) => {
+      node.textContent = initialsFor(state.email);
+    });
+  } catch {
+    document.querySelectorAll("[data-admin-email]").forEach((node) => {
+      node.textContent = "Admin";
+    });
+  }
+}
+
+document.querySelectorAll("[data-signout]").forEach((button) => {
+  button.addEventListener("click", async () => {
+    button.disabled = true;
+    button.textContent = "Signing out…";
+    try {
+      await fetch("/api/admin/logout", {
+        method: "POST",
+        credentials: "same-origin",
+      });
+    } finally {
+      window.location.replace("/admin/login.html");
+    }
+  });
+});
+
+hydrateAdminIdentity();
