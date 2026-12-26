@@ -14,15 +14,127 @@
 <body class="admin-body"><div class="admin-layout" data-page="products"><div class="sidebar-scrim" data-sidebar-close hidden></div>
   <aside class="sidebar" id="admin-sidebar" aria-label="Admin sidebar"><a class="brand" href="index.html"><span class="brand-mark">P</span><span>PopStore <small>ADMIN</small></span></a><nav class="sidebar-nav" aria-label="Admin navigation"><p class="nav-group-label">OVERVIEW</p><a class="nav-item" href="index.html"><span class="nav-icon">OV</span>Dashboard</a><p class="nav-group-label">OPERATIONS</p><a class="nav-item is-active" aria-current="page" href="products.html"><span class="nav-icon">PR</span>Products</a><a class="nav-item" href="orders.html"><span class="nav-icon">OR</span>Orders</a><a class="nav-item" href="customers.html"><span class="nav-icon">CU</span>Customers</a><p class="nav-group-label">GROWTH</p><a class="nav-item" href="analytics.html"><span class="nav-icon">AN</span>Analytics</a><p class="nav-group-label">SYSTEM</p><a class="nav-item" href="settings.html"><span class="nav-icon">SE</span>Settings</a></nav><div class="sidebar-bottom"><a class="store-link" href="../index.html"><span aria-hidden="true">↗</span> View storefront</a><div class="sidebar-account"><span class="avatar" data-admin-initials>PS</span><span><strong data-admin-email>Admin</strong><small>Signed in</small></span></div></div></aside>
   <div class="main-column"><header class="topbar"><button class="sidebar-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="admin-sidebar" data-sidebar-toggle><span></span><span></span><span></span></button><div class="breadcrumbs"><span>PopStore</span><span aria-hidden="true">/</span><strong>Products</strong></div><div class="topbar-actions"><span class="topbar-status"><i></i> Signed in as <span data-admin-email>admin</span></span><button class="button button-quiet button-compact" type="button" data-signout>Sign out</button><span class="topbar-avatar" data-admin-initials aria-hidden="true">PS</span></div></header>
-    <main class="page-content"><div class="preview-notice" role="status"><strong>Live catalog</strong><span>Products are stored in MongoDB. Changes here save instantly and active products show on the storefront.</span></div>
-      <section class="page-heading"><div><p class="eyebrow">OPERATIONS</p><h1>Products</h1><p class="page-subtitle">Catalog and stock management in one place.</p></div><button class="button button-primary" type="button" data-add-product><span aria-hidden="true">+</span> Add product</button></section>
-      <section class="panel catalog-panel"><div class="catalog-toolbar"><div class="catalog-count"><strong id="catalog-count">—</strong><span>catalog entries</span></div><label class="search-control"><span class="sr-only">Search products</span><svg class="search-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="product-search" type="search" placeholder="Search name or SKU"></label><label class="filter-control"><span class="sr-only">Filter by category</span><select id="category-filter"><option value="all">All categories</option><option value="shirts">Shirts</option><option value="bags">Bags</option><option value="shoes">Shoes</option><option value="sets">Matching sets</option></select></label><label class="filter-control"><span class="sr-only">Filter by stock status</span><select id="stock-filter"><option value="all">All stock statuses</option><option value="in-stock">In stock</option><option value="low-stock">Low stock</option><option value="out-of-stock">Out of stock</option><option value="not-set">Not configured</option></select></label><label class="filter-control"><span class="sr-only">Filter by product status</span><select id="status-filter"><option value="all">All product statuses</option><option value="active">Active</option><option value="draft">Draft</option></select></label></div>
-        <div class="table-scroll"><table class="data-table product-table"><thead><tr><th scope="col">Product</th><th scope="col">SKU</th><th scope="col">Category</th><th scope="col">Price</th><th scope="col">Quantity</th><th scope="col">Availability</th><th scope="col">Status</th><th scope="col"><span class="sr-only">Actions</span></th></tr></thead><tbody id="product-rows"></tbody></table></div>
-        <div class="catalog-empty" id="catalog-empty" hidden><span class="empty-mark">PR</span><h2 id="catalog-empty-title">No products match these filters</h2><p id="catalog-empty-text">Try a different search or category.</p></div>
-        <div class="catalog-footnote"><span>Showing catalog entries stored in MongoDB.</span><span id="catalog-sync-status">Loading catalog…</span></div>
-      </section><footer class="page-footer"><span>Draft products stay hidden on the storefront until you set them to Active.</span><span>Changes are saved to MongoDB.</span></footer>
+    <main class="page-content">
+      <div class="preview-notice" role="status"><strong>Live catalog</strong><span>Products, featured picks and category cards are stored in MongoDB. Changes save instantly and update the storefront.</span></div>
+      <section class="page-heading"><div><p class="eyebrow">OPERATIONS</p><h1>Products</h1><p class="page-subtitle">Manage each storefront section in order: Shop by Category, Featured Collection, then Marketplace.</p></div><button class="button button-primary" type="button" data-add-product><span aria-hidden="true">+</span> Add product</button></section>
+
+      <div class="catalog-stack">
+        <!-- 1. SHOP BY CATEGORY -->
+        <section class="panel catalog-panel" aria-labelledby="category-section-title">
+          <div class="catalog-toolbar">
+            <div class="section-toolbar-copy"><p class="eyebrow">STEP 1 · HOMEPAGE</p><h2 id="category-section-title">Shop by Category</h2></div>
+            <div class="catalog-count"><strong id="category-card-count">—</strong><span>category cards</span></div>
+            <button class="button button-quiet button-compact" type="button" data-add-category-card><span aria-hidden="true">+</span> Add category card</button>
+          </div>
+          <div class="table-scroll"><table class="data-table card-table"><thead><tr><th scope="col">Card image</th><th scope="col">Title</th><th scope="col">Links to</th><th scope="col"><span class="sr-only">Actions</span></th></tr></thead><tbody id="category-card-rows"></tbody></table></div>
+          <div class="catalog-empty" id="category-cards-empty" hidden><span class="empty-mark">CT</span><h2 id="category-cards-empty-title">No category cards yet</h2><p id="category-cards-empty-text">Add a card to show a category tile on the homepage.</p></div>
+          <div class="catalog-footnote"><span>Tile images are uploaded here and shown in the “Shop by Category” section on the homepage.</span><span id="category-cards-status">Loading category cards…</span></div>
+        </section>
+
+        <!-- 2. FEATURED COLLECTION -->
+        <section class="panel catalog-panel" aria-labelledby="featured-section-title">
+          <div class="catalog-toolbar">
+            <div class="section-toolbar-copy"><p class="eyebrow">STEP 2 · HOMEPAGE</p><h2 id="featured-section-title">Featured Collection</h2></div>
+            <div class="catalog-count"><strong id="featured-count">—</strong><span>featured products</span></div>
+            <button class="button button-quiet button-compact" type="button" data-add-featured><span aria-hidden="true">+</span> Add featured product</button>
+          </div>
+          <div class="table-scroll"><table class="data-table product-table featured-table"><thead><tr><th scope="col">Product</th><th scope="col">Category</th><th scope="col">Price</th><th scope="col">Availability</th><th scope="col">Status</th><th scope="col"><span class="sr-only">Actions</span></th></tr></thead><tbody id="featured-rows"></tbody></table></div>
+          <div class="catalog-empty" id="featured-empty" hidden><span class="empty-mark">FC</span><h2 id="featured-empty-title">No featured products</h2><p id="featured-empty-text">Add a product from your catalog to pin it to the homepage Featured Collection.</p></div>
+          <div class="catalog-footnote"><span>Active featured products appear in the “Featured Collection” grid on the homepage.</span></div>
+        </section>
+
+        <!-- 3. MARKETPLACE -->
+        <section class="panel catalog-panel" aria-labelledby="marketplace-section-title">
+          <div class="catalog-toolbar">
+            <div class="section-toolbar-copy"><p class="eyebrow">STEP 3 · STOREFRONT</p><h2 id="marketplace-section-title">Marketplace</h2></div>
+            <div class="catalog-count"><strong id="catalog-count">—</strong><span>catalog entries</span></div>
+            <label class="search-control"><span class="sr-only">Search products</span><svg class="search-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="product-search" type="search" placeholder="Search name or SKU"></label>
+            <label class="filter-control"><span class="sr-only">Filter by category</span><select id="category-filter"><option value="all">All categories</option><option value="shirts">Shirts</option><option value="bags">Bags</option><option value="shoes">Shoes</option><option value="sets">Matching sets</option></select></label>
+            <label class="filter-control"><span class="sr-only">Filter by stock status</span><select id="stock-filter"><option value="all">All stock statuses</option><option value="in-stock">In stock</option><option value="low-stock">Low stock</option><option value="out-of-stock">Out of stock</option><option value="not-set">Not configured</option></select></label>
+            <label class="filter-control"><span class="sr-only">Filter by product status</span><select id="status-filter"><option value="all">All product statuses</option><option value="active">Active</option><option value="draft">Draft</option></select></label>
+          </div>
+          <div class="table-scroll"><table class="data-table product-table"><thead><tr><th scope="col">Product</th><th scope="col">SKU</th><th scope="col">Category</th><th scope="col">Price</th><th scope="col">Quantity</th><th scope="col">Availability</th><th scope="col">Status</th><th scope="col"><span class="sr-only">Actions</span></th></tr></thead><tbody id="product-rows"></tbody></table></div>
+          <div class="catalog-empty" id="catalog-empty" hidden><span class="empty-mark">PR</span><h2 id="catalog-empty-title">No products match these filters</h2><p id="catalog-empty-text">Try a different search or category.</p></div>
+          <div class="catalog-footnote"><span>Active catalog entries appear in the storefront marketplace.</span><span id="catalog-sync-status">Loading catalog…</span></div>
+        </section>
+      </div>
+
+      <footer class="page-footer"><span>Draft products stay hidden on the storefront until you set them to Active.</span><span>Changes are saved to MongoDB.</span></footer>
     </main></div></div>
-  <dialog class="admin-dialog" id="product-dialog" aria-labelledby="product-dialog-title"><form id="product-form" class="dialog-form"><div class="dialog-heading"><div><p class="eyebrow">CATALOG ENTRY</p><h2 id="product-dialog-title">Add product</h2></div><button type="button" class="icon-button" data-close-dialog="product-dialog" aria-label="Close">×</button></div><p class="dialog-note">Saved to MongoDB. Active products appear on the storefront marketplace.</p><input type="hidden" id="edit-product-id"><div class="form-grid"><label class="field field-wide">Product name<input id="field-name" name="name" maxlength="100" required></label><label class="field">SKU<input id="field-sku" name="sku" maxlength="40" placeholder="Not configured"></label><label class="field">Category<select id="field-category" name="category" required><option value="shirts">Shirts</option><option value="bags">Bags</option><option value="shoes">Shoes</option><option value="sets">Matching sets</option></select></label><label class="field field-wide">Description<textarea id="field-description" name="description" rows="3" maxlength="1000"></textarea></label><label class="field">Price<input id="field-price" name="price" type="number" min="0" step="0.01" placeholder="Not configured"></label><label class="field">Quantity<input id="field-quantity" name="quantity" type="number" min="0" step="1" placeholder="Not configured"></label><label class="field">Sizes<input id="field-sizes" name="sizes" placeholder="e.g. S, M, L"></label><label class="field">Colours<input id="field-colours" name="colours" placeholder="e.g. Navy, Sand"></label><label class="field">Tag<input id="field-tag" name="tag" maxlength="30" placeholder="e.g. NEW, POPULAR"></label><label class="field field-wide">Product image URL<input id="field-image" name="image" maxlength="600" placeholder="https://… or assets/images/name.jpg"><small>Use an https:// image URL or a stored site path such as assets/images/classic-tee.jpg.</small></label><label class="field">Product status<select id="field-status" name="status"><option value="draft">Draft</option><option value="active">Active</option></select></label></div><p class="form-feedback" id="product-form-feedback" aria-live="polite"></p><div class="dialog-actions"><button class="button button-quiet" type="button" data-close-dialog="product-dialog">Cancel</button><button class="button button-primary" type="submit">Save product</button></div></form></dialog>
+
+  <dialog class="admin-dialog" id="product-dialog" aria-labelledby="product-dialog-title">
+    <form id="product-form" class="dialog-form">
+      <div class="dialog-heading"><div><p class="eyebrow">CATALOG ENTRY</p><h2 id="product-dialog-title">Add product</h2></div><button type="button" class="icon-button" data-close-dialog="product-dialog" aria-label="Close">×</button></div>
+      <p class="dialog-note">Saved to MongoDB. Active products appear on the storefront marketplace.</p>
+      <input type="hidden" id="edit-product-id">
+      <div class="form-grid">
+        <label class="field field-wide">Product name<input id="field-name" name="name" maxlength="100" required></label>
+        <label class="field">SKU<input id="field-sku" name="sku" maxlength="40" placeholder="Not configured"></label>
+        <label class="field">Category<select id="field-category" name="category" required><option value="shirts">Shirts</option><option value="bags">Bags</option><option value="shoes">Shoes</option><option value="sets">Matching sets</option></select></label>
+        <label class="field field-wide">Description<textarea id="field-description" name="description" rows="3" maxlength="1000"></textarea></label>
+        <label class="field">Price<input id="field-price" name="price" type="number" min="0" step="0.01" placeholder="Not configured"></label>
+        <label class="field">Quantity<input id="field-quantity" name="quantity" type="number" min="0" step="1" placeholder="Not configured"></label>
+        <label class="field">Sizes<input id="field-sizes" name="sizes" placeholder="e.g. S, M, L"></label>
+        <label class="field">Colours<input id="field-colours" name="colours" placeholder="e.g. Navy, Sand"></label>
+        <label class="field">Tag<input id="field-tag" name="tag" maxlength="30" placeholder="e.g. NEW, POPULAR"></label>
+        <label class="field">Product status<select id="field-status" name="status"><option value="draft">Draft</option><option value="active">Active</option></select></label>
+        <div class="field field-wide image-upload">
+          <span class="image-upload-label">Product image</span>
+          <div class="image-upload-row">
+            <div class="image-upload-preview" id="product-image-preview" data-empty="true">
+              <img id="product-image-preview-img" alt="" hidden>
+              <span class="image-upload-placeholder" id="product-image-preview-placeholder">No image yet</span>
+            </div>
+            <div class="image-upload-meta">
+              <input class="image-file" id="field-image-file" type="file" accept="image/jpeg,image/png,image/webp" aria-describedby="product-image-help">
+              <small id="product-image-help">Upload a JPEG, PNG or WebP under 4 MB. Large photos are resized before saving.</small>
+            </div>
+          </div>
+        </div>
+        <label class="checkbox-field field-wide"><input id="field-featured" type="checkbox"><span>Show in the homepage Featured Collection</span></label>
+      </div>
+      <p class="form-feedback" id="product-form-feedback" aria-live="polite"></p>
+      <div class="dialog-actions"><button class="button button-quiet" type="button" data-close-dialog="product-dialog">Cancel</button><button class="button button-primary" type="submit">Save product</button></div>
+    </form>
+  </dialog>
+
+  <dialog class="admin-dialog category-dialog" id="category-dialog" aria-labelledby="category-dialog-title">
+    <form id="category-card-form" class="dialog-form">
+      <div class="dialog-heading"><div><p class="eyebrow">HOMEPAGE TILE</p><h2 id="category-dialog-title">Edit category card</h2></div><button type="button" class="icon-button" data-close-dialog="category-dialog" aria-label="Close">×</button></div>
+      <p class="dialog-note">Shown in the “Shop by Category” section on the homepage.</p>
+      <input type="hidden" id="edit-category-card">
+      <div class="form-grid">
+        <label class="field">Category<select id="field-card-category" name="category" required><option value="shirts">Shirts</option><option value="bags">Bags</option><option value="shoes">Shoes</option><option value="sets">Matching sets</option></select><small id="category-card-category-help">Each category can have one card.</small></label>
+        <label class="field">Card title<input id="field-card-title" name="title" maxlength="40" placeholder="e.g. Shirts" required></label>
+        <div class="field field-wide image-upload">
+          <span class="image-upload-label">Card image</span>
+          <div class="image-upload-row">
+            <div class="image-upload-preview" id="category-image-preview" data-empty="true">
+              <img id="category-image-preview-img" alt="" hidden>
+              <span class="image-upload-placeholder" id="category-image-preview-placeholder">No image yet</span>
+            </div>
+            <div class="image-upload-meta">
+              <input class="image-file" id="field-category-image-file" type="file" accept="image/jpeg,image/png,image/webp" aria-describedby="category-image-help">
+              <small id="category-image-help">Upload a JPEG, PNG or WebP under 4 MB. Large photos are resized before saving.</small>
+            </div>
+          </div>
+        </div>
+      </div>
+      <p class="form-feedback" id="category-card-feedback" aria-live="polite"></p>
+      <div class="dialog-actions"><button class="button button-quiet" type="button" data-close-dialog="category-dialog">Cancel</button><button class="button button-primary" type="submit">Save card</button></div>
+    </form>
+  </dialog>
+
+  <dialog class="admin-dialog featured-dialog" id="featured-dialog" aria-labelledby="featured-dialog-title">
+    <form id="featured-form" class="dialog-form">
+      <div class="dialog-heading"><div><p class="eyebrow">FEATURED COLLECTION</p><h2 id="featured-dialog-title">Add featured product</h2></div><button type="button" class="icon-button" data-close-dialog="featured-dialog" aria-label="Close">×</button></div>
+      <p class="dialog-note">Pick an active product from your catalog to pin to the homepage Featured Collection.</p>
+      <label class="field">Product<select id="featured-product-select" name="product" required></select><small>Only active products that are not already featured are listed.</small></label>
+      <p class="form-feedback" id="featured-form-feedback" aria-live="polite"></p>
+      <div class="dialog-actions"><button class="button button-quiet" type="button" data-close-dialog="featured-dialog">Cancel</button><button class="button button-primary" type="submit">Add to featured</button></div>
+    </form>
+  </dialog>
+
   <dialog class="admin-dialog stock-dialog" id="stock-dialog" aria-labelledby="stock-dialog-title"><form id="stock-form" class="dialog-form"><div class="dialog-heading"><div><p class="eyebrow">INVENTORY</p><h2 id="stock-dialog-title">Set stock quantity</h2></div><button type="button" class="icon-button" data-close-dialog="stock-dialog" aria-label="Close">×</button></div><p class="dialog-note" id="stock-product-name"></p><input id="stock-product-id" type="hidden"><label class="field">Exact quantity<input id="stock-quantity" type="number" min="0" step="1" required inputmode="numeric" aria-describedby="stock-help"><small id="stock-help">Whole numbers only. Quantity cannot be negative. Saves to the product in MongoDB.</small></label><p class="form-feedback" id="stock-form-feedback" aria-live="polite"></p><div class="dialog-actions"><button class="button button-quiet" type="button" data-close-dialog="stock-dialog">Cancel</button><button class="button button-primary" type="submit">Update stock</button></div></form></dialog>
   <div class="toast" id="admin-toast" role="status" aria-live="polite"></div>
 </body></html>
