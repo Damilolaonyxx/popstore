@@ -5,7 +5,7 @@
       "src": "server.js",
       "use": "@vercel/node",
       "config": {
-        "includeFiles": "{*.html,admin/**,css/**,js/**,lib/**,assets/**,images/**}"
+        "includeFiles": "{*.html,*.ico,*.png,*.webmanifest,admin/**,css/**,js/**,lib/**,assets/**,images/**}"
       }
     }
   ],
