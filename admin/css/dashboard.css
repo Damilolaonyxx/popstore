@@ -1,0 +1,6 @@
+.sales-panel { min-width: 0; }
+.status-panel { min-width: 0; }
+.lower-grid .panel { min-width: 0; }
+@media (max-width: 780px) {
+  .sales-chart { height: 176px; }
+}

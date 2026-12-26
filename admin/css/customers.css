@@ -1,0 +1,14 @@
+.customers-panel { padding: 0; overflow: hidden; }
+.customers-toolbar { display: flex; align-items: center; gap: 12px; padding: 16px 18px; border-bottom: 1px solid var(--line); }
+.customers-toolbar .search-control { width: min(300px, 45vw); }
+.customers-count { margin-left: auto; color: var(--muted); font-size: 10px; }
+.customers-panel .data-table { min-width: 750px; }
+.customers-empty { min-height: 330px; padding-inline: 25px; }
+.customers-empty .empty-mark { width: 48px; height: 48px; }
+.customers-empty h2 { font-size: 22px; }
+@media (max-width: 560px) {
+  .customers-toolbar { align-items: stretch; flex-direction: column; padding: 13px; }
+  .customers-toolbar .search-control { width: 100%; }
+  .customers-count { margin-left: 0; }
+  .customers-empty { min-height: 270px; }
+}

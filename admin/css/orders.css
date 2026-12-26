@@ -1,0 +1,16 @@
+.orders-panel { padding: 0; overflow: hidden; }
+.orders-toolbar { display: flex; align-items: center; gap: 12px; padding: 16px 18px; border-bottom: 1px solid var(--line); }
+.orders-toolbar .search-control { width: min(280px, 40vw); }
+.orders-toolbar .filter-control { width: 170px; }
+.orders-count { margin-left: auto; color: var(--muted); font-size: 10px; }
+.orders-panel .data-table { min-width: 830px; }
+.orders-empty { min-height: 330px; padding-inline: 25px; }
+.orders-empty .empty-mark { width: 48px; height: 48px; }
+.orders-empty h2 { font-size: 22px; }
+@media (max-width: 560px) {
+  .orders-toolbar { flex-wrap: wrap; padding: 13px; }
+  .orders-toolbar .search-control { width: 100%; }
+  .orders-toolbar .filter-control { width: auto; flex: 1; }
+  .orders-count { margin-left: 0; }
+  .orders-empty { min-height: 270px; }
+}
