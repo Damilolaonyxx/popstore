@@ -8,8 +8,11 @@
 .profile-details p { display: flex; justify-content: space-between; gap: 10px; margin: 0; padding: 11px 0; border-bottom: 1px solid var(--line); font-size: 10px; }
 .profile-details p span { color: var(--muted); }
 .profile-details p strong { font-weight: 600; text-align: right; }
-.security-panel > p { color: var(--muted); font-size: 11px; line-height: 1.7; }
-.security-panel .button { width: 100%; margin-top: 6px; font-size: 10px; }
+.profile-details p strong[data-admin-email] { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.password-form { display: flex; flex-direction: column; gap: 12px; }
+.security-hint { margin: 0; color: var(--muted); font-size: 11px; line-height: 1.7; }
+.password-form .form-feedback { min-height: 18px; margin: 0; }
+.password-form .button { width: 100%; margin-top: 2px; }
 @media (max-width: 780px) {
   .settings-layout { grid-template-columns: 1fr; }
   .settings-form { grid-row: auto; }

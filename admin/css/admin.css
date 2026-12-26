@@ -141,6 +141,7 @@ h3 { margin: 0; font-family: var(--display-font); font-size: 15px; font-weight: 
 .dialog-actions { display: flex; justify-content: flex-end; gap: 9px; margin-top: 18px; padding-top: 15px; border-top: 1px solid var(--line); }
 .form-feedback { min-height: 18px; margin: 8px 0 0; color: var(--chocolate); font-size: 11px; }
 .form-feedback.is-error { color: var(--clay); }
+.form-feedback.is-success { color: var(--ink); font-weight: 600; }
 .toast { position: fixed; z-index: 50; right: 24px; bottom: 24px; max-width: min(420px, calc(100vw - 32px)); padding: 13px 20px; border-radius: 999px; background: var(--chocolate); color: var(--cream); box-shadow: var(--shadow); font-size: 11px; opacity: 0; pointer-events: none; transform: translateY(8px); transition: opacity 160ms ease, transform 160ms ease; }
 .toast.is-visible { opacity: 1; transform: translateY(0); }
 .sidebar-scrim { display: none; }

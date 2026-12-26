@@ -4,16 +4,19 @@ const bcrypt = require("bcryptjs");
 require("dotenv").config({ path: path.join(__dirname, ".env.development.local") });
 
 const { connectDb } = require("./lib/db");
-const { Admin } = require("./lib/models");
+const { Admin, AdminSession } = require("./lib/models");
 const {
   normalizeEmail,
+  validatePassword,
   validateCredentials,
   createSession,
   setSessionCookie,
   clearSessionCookie,
   getSessionAdmin,
   destroySession,
+  requireAdmin,
 } = require("./lib/auth");
+const catalogRouter = require("./lib/catalog");
 
 const app = express();
 const ROOT = __dirname;
@@ -23,6 +26,7 @@ const LOGIN_WINDOW_MS = 10 * 60 * 1000;
 const LOGIN_MAX_ATTEMPTS = 8;
 const timingGuardHash = bcrypt.hashSync("popstore-timing-guard", BCRYPT_ROUNDS);
 const loginAttempts = new Map();
+const passwordAttempts = new Map();
 
 app.set("trust proxy", 1);
 app.disable("x-powered-by");
@@ -52,27 +56,27 @@ function clientKey(req, email) {
   return `${ip}:${email}`;
 }
 
-function isRateLimited(key) {
-  const entry = loginAttempts.get(key);
+function isRateLimited(key, store = loginAttempts) {
+  const entry = store.get(key);
   if (!entry) return false;
   if (entry.resetAt < Date.now()) {
-    loginAttempts.delete(key);
+    store.delete(key);
     return false;
   }
   return entry.count >= LOGIN_MAX_ATTEMPTS;
 }
 
-function recordFailedAttempt(key) {
+function recordFailedAttempt(key, store = loginAttempts) {
   const now = Date.now();
-  const entry = loginAttempts.get(key);
+  const entry = store.get(key);
   if (!entry || entry.resetAt < now) {
-    loginAttempts.set(key, { count: 1, resetAt: now + LOGIN_WINDOW_MS });
+    store.set(key, { count: 1, resetAt: now + LOGIN_WINDOW_MS });
   } else {
     entry.count += 1;
   }
-  if (loginAttempts.size > 5000) {
-    for (const [k, v] of loginAttempts) {
-      if (v.resetAt < now) loginAttempts.delete(k);
+  if (store.size > 5000) {
+    for (const [k, v] of store) {
+      if (v.resetAt < now) store.delete(k);
     }
   }
 }
@@ -160,6 +164,49 @@ app.post(
     res.status(204).end();
   }),
 );
+
+app.post(
+  "/api/admin/change-password",
+  requireAdmin,
+  handle(async (req, res) => {
+    const admin = await Admin.findById(req.adminId);
+    if (!admin) {
+      clearSessionCookie(req, res);
+      return res.status(401).json({ error: "Sign in to continue." });
+    }
+
+    const key = req.adminId;
+    if (isRateLimited(key, passwordAttempts)) {
+      return res.status(429).json({ error: "Too many attempts. Wait a few minutes and try again." });
+    }
+
+    const currentPassword =
+      typeof req.body?.currentPassword === "string" ? req.body.currentPassword : "";
+    const newPassword = typeof req.body?.newPassword === "string" ? req.body.newPassword : "";
+
+    const passwordProblem = validatePassword(newPassword);
+    if (passwordProblem) return res.status(400).json({ error: passwordProblem });
+
+    const currentMatches = await bcrypt.compare(currentPassword, admin.passwordHash);
+    if (!currentMatches) {
+      recordFailedAttempt(key, passwordAttempts);
+      return res.status(401).json({ error: "Current password is incorrect." });
+    }
+    if (currentPassword === newPassword) {
+      return res.status(400).json({ error: "Choose a new password that differs from your current one." });
+    }
+
+    admin.passwordHash = await bcrypt.hash(newPassword, BCRYPT_ROUNDS);
+    await admin.save();
+    await AdminSession.deleteMany({ adminId: admin._id });
+    const { token, expiresAt } = await createSession(admin._id);
+    setSessionCookie(req, res, token, expiresAt);
+    passwordAttempts.delete(key);
+    res.json({ message: "Password updated. Other devices have been signed out." });
+  }),
+);
+
+app.use("/api", catalogRouter);
 
 const PUBLIC_ADMIN_ASSET = /^\/admin\/(css|js)\//;
 
